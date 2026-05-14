@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Matemáticas — App verde</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,600;0,9..40,700;1,9..40,400&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --verde-oscuro: #0d4d2f;
+      --verde: #1a7a4a;
+      --verde-claro: #2d9d62;
+      --verde-suave: #e8f5ee;
+      --blanco: #ffffff;
+      --texto: #0f291c;
+      --sombra: rgba(13, 77, 47, 0.12);
+      --error: #b42318;
+      --radio: 14px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: "DM Sans", system-ui, sans-serif;
+      background: linear-gradient(160deg, var(--verde-suave) 0%, var(--blanco) 45%, #f0faf4 100%);
+      color: var(--texto);
+    }
+
+    .shell {
+      max-width: 520px;
+      margin: 0 auto;
+      padding: 1.25rem;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    header {
+      text-align: center;
+      padding: 0.5rem 0 1rem;
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--verde-oscuro);
+      letter-spacing: -0.02em;
+    }
+
+    header p {
+      margin: 0.35rem 0 0;
+      font-size: 0.9rem;
+      color: var(--verde);
+    }
+
+    .card {
+      background: var(--blanco);
+      border-radius: var(--radio);
+      padding: 1.25rem 1.35rem;
+      box-shadow: 0 8px 28px var(--sombra);
+      border: 1px solid rgba(26, 122, 74, 0.15);
+    }
+
+    .card + .card {
+      margin-top: 1rem;
+    }
+
+    label {
+      display: block;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--verde-oscuro);
+      margin-bottom: 0.35rem;
+    }
+
+    input[type="text"],
+    input[type="number"],
+    select {
+      width: 100%;
+      padding: 0.65rem 0.75rem;
+      border-radius: 10px;
+      border: 1px solid rgba(26, 122, 74, 0.35);
+      font: inherit;
+      background: var(--blanco);
+      color: var(--texto);
+    }
+
+    input[type="text"]:focus,
+    input[type="number"]:focus,
+    select:focus {
+      outline: 2px solid var(--verde-claro);
+      outline-offset: 1px;
+      border-color: var(--verde-claro);
+    }
+
+    .row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.75rem;
+    }
+
+    .row-1 {
+      margin-top: 0.75rem;
+    }
+
+    button {
+      font: inherit;
+      font-weight: 600;
+      cursor: pointer;
+      border: none;
+      border-radius: 10px;
+      padding: 0.7rem 1rem;
+      transition: transform 0.08s ease, box-shadow 0.15s ease;
+    }
+
+    button:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary {
+      width: 100%;
+      margin-top: 1rem;
+      background: linear-gradient(135deg, var(--verde) 0%, var(--verde-oscuro) 100%);
+      color: var(--blanco);
+      box-shadow: 0 4px 14px rgba(13, 77, 47, 0.25);
+    }
+
+    .btn-primary:hover {
+      box-shadow: 0 6px 18px rgba(13, 77, 47, 0.3);
+    }
+
+    .btn-ghost {
+      background: var(--verde-suave);
+      color: var(--verde-oscuro);
+      border: 1px solid rgba(26, 122, 74, 0.25);
+    }
+
+    .btn-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.6rem;
+      margin-top: 0.75rem;
+    }
+
+    .btn-grid button {
+      margin: 0;
+    }
+
+    .msg {
+      font-size: 0.85rem;
+      margin-top: 0.6rem;
+      min-height: 1.25em;
+    }
+
+    .msg.error {
+      color: var(--error);
+      font-weight: 600;
+    }
+
+    .msg.ok {
+      color: var(--verde);
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .resultado {
+      margin-top: 1rem;
+      padding: 0.85rem 1rem;
+      border-radius: 10px;
+      background: var(--verde-suave);
+      border: 1px solid rgba(26, 122, 74, 0.2);
+      font-size: 0.95rem;
+    }
+
+    .resultado strong {
+      color: var(--verde-oscuro);
+    }
+
+    .nav-top {
+      display: flex;
+      gap: 0.5rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .nav-top button {
+      flex: 1;
+      font-size: 0.85rem;
+      padding: 0.55rem;
+    }
+
+    footer {
+      margin-top: auto;
+      padding-top: 1.25rem;
+      text-align: center;
+      font-size: 0.75rem;
+      color: var(--verde);
+      opacity: 0.85;
+    }
+
+    h2 {
+      margin: 0 0 0.75rem;
+      font-size: 1.05rem;
+      color: var(--verde-oscuro);
+    }
+
+    .hint {
+      font-size: 0.78rem;
+      color: var(--verde);
+      margin-top: 0.35rem;
+      opacity: 0.9;
+    }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <header>
+      <h1>Matemáticas en verde</h1>
+      <p id="tagline">Operaciones y figuras geométricas</p>
+    </header>
+
+    <!-- Pantalla nombre -->
+    <section id="pantalla-nombre" class="card">
+      <h2>Bienvenida / Bienvenido</h2>
+      <p style="margin: 0 0 1rem; font-size: 0.9rem; line-height: 1.45;">
+        Antes de entrar, escribe tu nombre (solo letras, sin números ni símbolos). Así podré dirigirme a ti en toda la app.
+      </p>
+      <label for="input-nombre">Tu nombre</label>
+      <input type="text" id="input-nombre" maxlength="40" autocomplete="given-name" inputmode="text" placeholder="Ejemplo: María" />
+      <p class="hint">Se permiten letras con tilde (á, ñ…) y espacios entre nombres compuestos.</p>
+      <div id="msg-nombre" class="msg" aria-live="polite"></div>
+      <button type="button" class="btn-primary" id="btn-entrar">Entrar</button>
+    </section>
+
+    <!-- App principal -->
+    <div id="app-principal" class="hidden">
+      <div class="card">
+        <div class="nav-top">
+          <button type="button" class="btn-ghost" id="btn-tab-math">Operaciones</button>
+          <button type="button" class="btn-ghost" id="btn-tab-geo">Geometría</button>
+        </div>
+        <p id="saludo" style="margin: 0 0 0.75rem; font-size: 0.95rem;"></p>
+
+        <div id="panel-math">
+          <h2>Operaciones básicas</h2>
+          <div class="row">
+            <div>
+              <label for="a">Primer número</label>
+              <input type="number" id="a" step="any" />
+            </div>
+            <div>
+              <label for="b">Segundo número</label>
+              <input type="number" id="b" step="any" />
+            </div>
+          </div>
+          <div class="btn-grid">
+            <button type="button" class="btn-ghost" data-op="suma">Suma</button>
+            <button type="button" class="btn-ghost" data-op="resta">Resta</button>
+            <button type="button" class="btn-ghost" data-op="multiplicacion">Multiplicación</button>
+            <button type="button" class="btn-ghost" data-op="division">División</button>
+          </div>
+          <div id="res-math" class="resultado hidden" aria-live="polite"></div>
+        </div>
+
+        <div id="panel-geo" class="hidden">
+          <h2>Área y perímetro</h2>
+          <label for="figura">Figura</label>
+          <select id="figura">
+            <option value="circulo">Círculo</option>
+            <option value="cuadrado">Cuadrado</option>
+            <option value="rectangulo">Rectángulo</option>
+            <option value="triangulo">Triángulo</option>
+          </select>
+          <div id="campos-geo" class="row-1"></div>
+          <button type="button" class="btn-primary" id="btn-calc-geo">Calcular</button>
+          <div id="res-geo" class="resultado hidden" aria-live="polite"></div>
+        </div>
+      </div>
+
+      <button type="button" class="btn-ghost" id="btn-cambiar-nombre" style="width: 100%; margin-top: 0.75rem;">
+        Cambiar nombre
+      </button>
+    </div>
+
+    <footer>App educativa · tema verde y blanco</footer>
+  </div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      // Lista reducida de términos inapropiados (es/en); amplía con cuidado en entornos reales.
+      var BLOQUEADOS = [
+        "puta", "puto", "mierda", "joder", "cabron", "cabrón", "pendejo", "pendeja",
+        "idiota", "imbecil", "imbécil", "estupido", "estúpido", "mamada", "verga",
+        "culero", "culera", "chingar", "chinga", "pinche", "coño", "marica",
+        "fuck", "shit", "bitch", "asshole", "cunt", "dick", "pussy", "nazi", "kkk"
+      ];
+
+      function normalizarParaFiltro(s) {
+        return s
+          .toLowerCase()
+          .normalize("NFD")
+          .replace(/[\u0300-\u036f]/g, "")
+          .replace(/[^a-z\s]/g, " ")
+          .replace(/\s+/g, " ")
+          .trim();
+      }
+
+      function contieneGroseria(s) {
+        var n = normalizarParaFiltro(s);
+        if (!n) return false;
+        var tokens = n.split(" ");
+        for (var i = 0; i < BLOQUEADOS.length; i++) {
+          var b = BLOQUEADOS[i];
+          if (n.indexOf(b) !== -1) return true;
+          for (var j = 0; j < tokens.length; j++) {
+            if (tokens[j] === b) return true;
+          }
+        }
+        return false;
+      }
+
+      function soloLetrasNombre(s) {
+        // Letras Unicode (incl. ñ, acentos), espacios; sin números ni símbolos
+        return /^[\p{L}\s]+$/u.test(s.trim()) && s.trim().length > 0;
+      }
+
+      function capitalizar(n) {
+        return n
+          .trim()
+          .split(/\s+/)
+          .map(function (p) {
+            if (!p) return "";
+            return p.charAt(0).toLocaleUpperCase("es") + p.slice(1).toLocaleLowerCase("es");
+          })
+          .join(" ");
+      }
+
+      var nombreGuardado = "";
+
+      var elNombre = document.getElementById("input-nombre");
+      var msgNombre = document.getElementById("msg-nombre");
+      var pantallaNombre = document.getElementById("pantalla-nombre");
+      var appPrincipal = document.getElementById("app-principal");
+      var saludo = document.getElementById("saludo");
+      var tagline = document.getElementById("tagline");
+
+      elNombre.addEventListener("beforeinput", function (e) {
+        if (e.data && /[^\p{L}\s]/u.test(e.data)) {
+          e.preventDefault();
+        }
+      });
+
+      elNombre.addEventListener("input", function () {
+        var v = elNombre.value;
+        var limpio = v.replace(/[^\p{L}\s]/gu, "");
+        if (limpio !== v) elNombre.value = limpio;
+        msgNombre.textContent = "";
+        msgNombre.className = "msg";
+      });
+
+      function mostrarApp() {
+        pantallaNombre.classList.add("hidden");
+        appPrincipal.classList.remove("hidden");
+        saludo.textContent =
+          "Hola, " + nombreGuardado + ". Elige operaciones básicas o geometría.";
+        tagline.textContent = "Hola, " + nombreGuardado;
+      }
+
+      function validarYEntrar() {
+        msgNombre.textContent = "";
+        msgNombre.className = "msg";
+        var raw = elNombre.value.trim();
+        if (raw.length < 2) {
+          msgNombre.textContent = "Escribe al menos 2 letras, " + (raw || "…") + ".";
+          msgNombre.classList.add("error");
+          return;
+        }
+        if (!soloLetrasNombre(raw)) {
+          msgNombre.textContent = "Solo se permiten letras y espacios (sin números ni símbolos).";
+          msgNombre.classList.add("error");
+          return;
+        }
+        if (contieneGroseria(raw)) {
+          msgNombre.textContent = "Ese nombre no es adecuado. Usa un nombre respetuoso.";
+          msgNombre.classList.add("error");
+          return;
+        }
+        nombreGuardado = capitalizar(raw);
+        mostrarApp();
+      }
+
+      document.getElementById("btn-entrar").addEventListener("click", validarYEntrar);
+
+      elNombre.addEventListener("keydown", function (e) {
+        if (e.key === "Enter") validarYEntrar();
+      });
+
+      document.getElementById("btn-cambiar-nombre").addEventListener("click", function () {
+        appPrincipal.classList.add("hidden");
+        pantallaNombre.classList.remove("hidden");
+        elNombre.value = nombreGuardado;
+        msgNombre.textContent = "";
+      });
+
+      var panelMath = document.getElementById("panel-math");
+      var panelGeo = document.getElementById("panel-geo");
+      var btnTabMath = document.getElementById("btn-tab-math");
+      var btnTabGeo = document.getElementById("btn-tab-geo");
+
+      function activarTab(math) {
+        panelMath.classList.toggle("hidden", !math);
+        panelGeo.classList.toggle("hidden", math);
+        btnTabMath.style.fontWeight = math ? "700" : "600";
+        btnTabGeo.style.fontWeight = math ? "600" : "700";
+        btnTabMath.style.opacity = math ? "1" : "0.75";
+        btnTabGeo.style.opacity = math ? "0.75" : "1";
+      }
+
+      btnTabMath.addEventListener("click", function () {
+        activarTab(true);
+      });
+      btnTabGeo.addEventListener("click", function () {
+        activarTab(false);
+      });
+      activarTab(true);
+
+      var resMath = document.getElementById("res-math");
+
+      function leerNum(id) {
+        var v = document.getElementById(id).value;
+        if (v === "" || v === null) return NaN;
+        return Number(v);
+      }
+
+      document.querySelectorAll("#panel-math [data-op]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var op = btn.getAttribute("data-op");
+          var x = leerNum("a");
+          var y = leerNum("b");
+          if (Number.isNaN(x) || Number.isNaN(y)) {
+            resMath.classList.remove("hidden");
+            resMath.innerHTML =
+              "<strong>" + nombreGuardado + "</strong>, completa ambos números.";
+            return;
+          }
+          var texto = "";
+          var val;
+          if (op === "suma") {
+            val = x + y;
+            texto = x + " + " + y + " = <strong>" + val + "</strong>";
+          } else if (op === "resta") {
+            val = x - y;
+            texto = x + " − " + y + " = <strong>" + val + "</strong>";
+          } else if (op === "multiplicacion") {
+            val = x * y;
+            texto = x + " × " + y + " = <strong>" + val + "</strong>";
+          } else if (op === "division") {
+            if (y === 0) {
+              resMath.classList.remove("hidden");
+              resMath.innerHTML =
+                "<strong>" + nombreGuardado + "</strong>, no se puede dividir entre cero.";
+              return;
+            }
+            val = x / y;
+            texto = x + " ÷ " + y + " = <strong>" + val + "</strong>";
+          }
+          resMath.classList.remove("hidden");
+          resMath.innerHTML = texto + "<br><span style='font-size:0.85rem;opacity:0.9'>Aquí tienes el resultado, " + nombreGuardado + ".</span>";
+        });
+      });
+
+      var figura = document.getElementById("figura");
+      var camposGeo = document.getElementById("campos-geo");
+      var resGeo = document.getElementById("res-geo");
+
+      function renderCamposGeo() {
+        var f = figura.value;
+        var html = "";
+        if (f === "circulo") {
+          html =
+            '<label for="radio-c">Radio (r)</label><input type="number" id="radio-c" min="0" step="any" placeholder="0" />';
+        } else if (f === "cuadrado") {
+          html =
+            '<label for="lado">Lado (L)</label><input type="number" id="lado" min="0" step="any" placeholder="0" />';
+        } else if (f === "rectangulo") {
+          html =
+            '<div class="row"><div><label for="base-r">Base (b)</label><input type="number" id="base-r" min="0" step="any" /></div><div><label for="altura-r">Altura (h)</label><input type="number" id="altura-r" min="0" step="any" /></div></div>';
+        } else if (f === "triangulo") {
+          html =
+            '<div class="row"><div><label for="base-t">Base (b)</label><input type="number" id="base-t" min="0" step="any" /></div><div><label for="altura-t">Altura (h)</label><input type="number" id="altura-t" min="0" step="any" /></div></div>' +
+            '<p class="hint" style="margin-top:0.75rem">Perímetro: se suman los tres lados (a, b, c).</p>' +
+            '<div class="row" style="margin-top:0.5rem"><div><label for="lado-a">Lado a</label><input type="number" id="lado-a" min="0" step="any" /></div><div><label for="lado-b">Lado b</label><input type="number" id="lado-b" min="0" step="any" /></div></div>' +
+            '<div style="margin-top:0.75rem"><label for="lado-c">Lado c</label><input type="number" id="lado-c" min="0" step="any" /></div>';
+        }
+        camposGeo.innerHTML = html;
+      }
+
+      figura.addEventListener("change", function () {
+        resGeo.classList.add("hidden");
+        renderCamposGeo();
+      });
+      renderCamposGeo();
+
+      function num(id) {
+        var el = document.getElementById(id);
+        if (!el) return NaN;
+        var n = Number(el.value);
+        return el.value === "" || Number.isNaN(n) ? NaN : n;
+      }
+
+      document.getElementById("btn-calc-geo").addEventListener("click", function () {
+        var f = figura.value;
+        var area, perim, detalle = "";
+        resGeo.classList.remove("hidden");
+
+        if (f === "circulo") {
+          var r = num("radio-c");
+          if (Number.isNaN(r) || r < 0) {
+            resGeo.innerHTML = "<strong>" + nombreGuardado + "</strong>, indica un radio válido (≥ 0).";
+            return;
+          }
+          area = Math.PI * r * r;
+          perim = 2 * Math.PI * r;
+          detalle = "Círculo con radio r = " + r + ".";
+        } else if (f === "cuadrado") {
+          var L = num("lado");
+          if (Number.isNaN(L) || L < 0) {
+            resGeo.innerHTML = "<strong>" + nombreGuardado + "</strong>, indica un lado válido (≥ 0).";
+            return;
+          }
+          area = L * L;
+          perim = 4 * L;
+          detalle = "Cuadrado con lado L = " + L + ".";
+        } else if (f === "rectangulo") {
+          var b = num("base-r");
+          var h = num("altura-r");
+          if (Number.isNaN(b) || Number.isNaN(h) || b < 0 || h < 0) {
+            resGeo.innerHTML = "<strong>" + nombreGuardado + "</strong>, base y altura deben ser números ≥ 0.";
+            return;
+          }
+          area = b * h;
+          perim = 2 * (b + h);
+          detalle = "Rectángulo con base b = " + b + " y altura h = " + h + ".";
+        } else if (f === "triangulo") {
+          var bt = num("base-t");
+          var ht = num("altura-t");
+          var la = num("lado-a");
+          var lb = num("lado-b");
+          var lc = num("lado-c");
+          if (Number.isNaN(bt) || Number.isNaN(ht) || bt < 0 || ht < 0) {
+            resGeo.innerHTML = "<strong>" + nombreGuardado + "</strong>, base y altura del triángulo deben ser ≥ 0.";
+            return;
+          }
+          if (Number.isNaN(la) || Number.isNaN(lb) || Number.isNaN(lc) || la < 0 || lb < 0 || lc < 0) {
+            resGeo.innerHTML = "<strong>" + nombreGuardado + "</strong>, los tres lados (a, b, c) deben ser números ≥ 0 para el perímetro.";
+            return;
+          }
+          area = (bt * ht) / 2;
+          perim = la + lb + lc;
+          detalle = "Triángulo: área con base b = " + bt + " y altura h = " + ht + "; perímetro con lados a = " + la + ", b = " + lb + ", c = " + lc + ".";
+        }
+
+        resGeo.innerHTML =
+          detalle +
+          "<br><br>Área ≈ <strong>" +
+          area.toFixed(4) +
+          "</strong><br>Perímetro ≈ <strong>" +
+          perim.toFixed(4) +
+          "</strong><br><span style='font-size:0.85rem;opacity:0.9'>Cálculo listo, " +
+          nombreGuardado +
+          ".</span>";
+      });
+    })();
+  </script>
+</body>
+</html>
